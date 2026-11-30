@@ -97,6 +97,15 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
   </ol>
   <p>Isian yang sudah pernah ditulis akan muncul lagi saat proker itu dibuka, jadi bisa diperbaiki kapan saja lalu tekan Selesai lagi. Untuk mengosongkan isian sebuah proker, tekan <span class="btn">Hapus isian</span> dua kali (klik pertama hanya meminta konfirmasi).</p>
   <p>Kalau muncul kotak masuk lagi dengan pesan "Sesi habis", masukkan sandi lagi. Isian yang sedang diketik tidak hilang; tekan Selesai lagi setelah masuk.</p>
+  <h3>Isi dari file Word</h3>
+  <p>Kalau laporan sudah ditulis di Word, tekan <span class="btn">Isi dari file Word (.docx)</span> di atas tab Evaluasi. Isinya dibaca otomatis lalu masuk ke form untuk diperiksa:</p>
+  <ul>
+    <li>Tulis judul <b>Kondisi Riil</b>, <b>Kendala</b>, dan <b>Saran</b> di baris sendiri (atau diikuti titik dua), isinya di bawahnya. Boleh paragraf, per poin, atau tabel seperti format LPJ.</li>
+    <li>Kalau memakai dana, tulis <kbd>Sumber Dana: RAB FMIPA UNMUL Rp1.500.000</kbd> dan buat satu tabel belanja dengan kolom <b>Toko · Nama Item · Qty · Satuan · Harga</b>. Kolom Toko boleh kosong di baris berikutnya kalau tokonya sama; baris Total tidak perlu.</li>
+    <li>Foto dokumentasi boleh ditempel di file Word (maks. 15). Keterangan foto dan <b>foto nota</b> tetap diisi di form.</li>
+    <li>Centang <b>Ganti isian lama</b> untuk menimpa isian sebelumnya; hilangkan centang untuk menambah saja.</li>
+  </ul>
+  <p>Lampiran tabel (surat, inventaris, kas) juga bisa diisi dari Word di halaman lampirannya, dan Lampiran 1.4/1.5 bisa mengambil gambar langsung dari file Word.</p>
   <h3>Format dirapikan otomatis</h3>
   <p>Tulis dengan gaya apa saja; saat disimpan, form menyeragamkan formatnya tanpa mengubah isi kalimat:</p>
   <ul>
@@ -181,6 +190,13 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
     <li><b>Nama pengurus</b>: ubah nama yang tampil di web. Kosongkan untuk memakai nama bawaan.</li>
   </ul>
   <p>Tekan <span class="btn">Simpan tampilan web</span>. Web langsung memuat ulang data dengan setelan baru.</p>
+  <h3>Mode perbaikan</h3>
+  <p>Di bagian atas tab Tampilan web ada <b>Mode perbaikan</b> dengan dua pilihan: <b>Tutup form isian</b> dan <b>Tutup web LPJ</b>, plus pesan untuk pengguna (misalnya jam buka lagi). Nyalakan sebelum ada pembaruan, lalu tekan Simpan tampilan web.</p>
+  <ul>
+    <li><b>Form ditutup:</b> yang baru membuka form melihat layar "Form sedang dalam perbaikan". Yang sedang mengisi melihat pemberitahuan kuning; isiannya tidak hilang selama halaman tidak ditutup, dan tombol Selesai aktif lagi otomatis setelah perbaikan selesai.</li>
+    <li><b>Web ditutup:</b> pengunjung melihat layar "Web LPJ sedang dalam perbaikan"; revisi juga tidak bisa dikirim. Tombol <span class="btn">Kelola web</span> tetap ada di layar itu untuk admin mematikan mode perbaikan.</li>
+    <li>Halaman dicek tiap menit dan terbuka lagi sendiri setelah mode perbaikan dimatikan.</li>
+  </ul>
   <h3>Tab Keamanan</h3>
   <p><b>PIN admin</b>: ganti PIN (6–12 angka). Bagikan PIN hanya ke pengurus yang ikut mengelola. Kalau PIN salah dimasukkan berkali-kali, menu terkunci sementara selama 10 menit.</p>
   <p><b>Sandi form isian per lembaga</b>: pilih lembaga, ketik sandi baru (6–40 karakter), lalu tekan <span class="btn">Ganti sandi</span>. Pengurus lembaga itu harus masuk lagi ke form dengan sandi baru, jadi bagikan sandinya ke mereka.</p>
