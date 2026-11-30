@@ -102,20 +102,26 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
   <ul>
     <li>Tulis judul <b>Kondisi Riil</b>, <b>Kendala</b>, dan <b>Saran</b> di baris sendiri (atau diikuti titik dua), isinya di bawahnya. Boleh paragraf, per poin, atau tabel seperti format LPJ.</li>
     <li>Kalau memakai dana, tulis <kbd>Sumber Dana: RAB FMIPA UNMUL Rp1.500.000</kbd> dan buat satu tabel belanja dengan kolom <b>Toko · Nama Item · Qty · Satuan · Harga</b>. Kolom Toko boleh kosong di baris berikutnya kalau tokonya sama; baris Total tidak perlu.</li>
-    <li>Foto dokumentasi boleh ditempel di file Word (maks. 15). Keterangan foto dan <b>foto nota</b> tetap diisi di form.</li>
+    <li><b>Foto nota</b> ditempel di baris tabel belanja toko itu (misalnya kolom Nota) dan otomatis masuk ke nota toko tersebut. Foto lain menjadi foto dokumentasi (maks. 15); keterangannya diisi di form.</li>
     <li>Centang <b>Ganti isian lama</b> untuk menimpa isian sebelumnya; hilangkan centang untuk menambah saja.</li>
   </ul>
-  <p>Lampiran tabel (surat, inventaris, kas) juga bisa diisi dari Word di halaman lampirannya, dan Lampiran 1.4/1.5 bisa mengambil gambar langsung dari file Word.</p>
-  <h3>Format dirapikan otomatis</h3>
-  <p>Tulis dengan gaya apa saja; saat disimpan, form menyeragamkan formatnya tanpa mengubah isi kalimat:</p>
+  <p>Lampiran tabel (surat, inventaris, kas) bisa diisi dari <b>Word</b> atau <b>Excel (.xlsx/.xls/.csv)</b> di halaman lampirannya. Kalau baris pertama berisi judul kolom, kolom dicocokkan dari judulnya (urutan boleh beda; kolom lain seperti tanggal masuk ke keterangan). Foto bukti/nota yang ditempel di baris tabel Word ikut masuk ke baris itu. Lampiran 1.4/1.5 bisa mengambil gambar langsung dari file Word.</p>
+  <p><b>Kas Turunan dan Kas HIMAFI</b> dikelompokkan per bulan secara otomatis dari kolom Waktu: baris judul bulan, transaksinya, baris <b>TOTAL</b> bulan itu, dan baris saldo kas berjalan. Cukup isi transaksinya; baris bulan, TOTAL, dan saldo tidak perlu diketik (kalau ikut tersalin dari file lama, dilewati otomatis).</p>
+  <h3>Menulis evaluasi</h3>
   <ul>
-    <li><b>Poin digabung jadi paragraf.</b> Tulisan per poin (pakai <kbd>-</kbd>, <kbd>•</kbd>, <kbd>*</kbd>, <kbd>1.</kbd>, <kbd>a)</kbd>, atau Enter per baris) digabung menjadi satu paragraf. Untuk membuat paragraf baru, beri <b>satu baris kosong</b>.</li>
-    <li>Huruf awal kalimat dijadikan kapital dan akhir kalimat diberi titik.</li>
-    <li>Spasi ganda dan spasi sebelum koma/titik dirapikan, misalnya <kbd>hadir ,lalu</kbd> menjadi <kbd>hadir, lalu</kbd>.</li>
-    <li>Kalimat yang diketik HURUF BESAR SEMUA diubah ke huruf biasa; singkatan seperti IMF, HIMAFI, HMGF, FMIPA, UNMUL, RAB tetap kapital.</li>
-    <li>Di tabel lampiran, tanggal diseragamkan menjadi <kbd>05/12/2026</kbd> (dari 5-12-26, 5 Des 2026, dan sebagainya). Tulisan seperti "Minggu ke-2 Maret" dibiarkan.</li>
+    <li>Kotak Kondisi Riil, Kendala, dan Saran punya tombol <span class="btn"><b>B</b></span> (tebal) dan <span class="btn"><i>I</i></span> (miring); bisa juga <kbd>Ctrl+B</kbd> / <kbd>Ctrl+I</kbd>. Teks tebal/miring yang ditempel dari Word ikut terbawa.</li>
+    <li><b>Setiap Enter = paragraf baru.</b> Di Google Doc dan web, tiap paragraf rata kanan-kiri dengan baris pertama menjorok 1,27 cm.</li>
   </ul>
-  <p>Pratinjau di sebelah kanan form sudah menampilkan hasil yang dirapikan. Salah ketik dan tata bahasa tidak diperbaiki otomatis.</p>
+  <h3>Format dirapikan otomatis</h3>
+  <p>Tulis dengan gaya apa saja; saat disimpan, formatnya diseragamkan tanpa mengubah isi kalimat:</p>
+  <ul>
+    <li>Tanda poin di awal baris (<kbd>-</kbd>, <kbd>•</kbd>, <kbd>*</kbd>, <kbd>1.</kbd>, <kbd>a)</kbd>) dihapus; tiap baris menjadi paragraf biasa.</li>
+    <li>Huruf awal paragraf dijadikan kapital dan akhir paragraf diberi titik.</li>
+    <li>Spasi ganda dan spasi sebelum koma/titik dirapikan, misalnya <kbd>hadir ,lalu</kbd> menjadi <kbd>hadir, lalu</kbd>.</li>
+    <li>Kalimat HURUF BESAR SEMUA diubah ke huruf biasa; singkatan seperti IMF, HIMAFI, HMGF, FMIPA, UNMUL, RAB tetap kapital.</li>
+    <li>Di tabel lampiran, tanggal diseragamkan menjadi <kbd>05/12/2026</kbd>. Tulisan seperti "Minggu ke-2 Maret" dibiarkan.</li>
+  </ul>
+  <p>Pratinjau di sebelah kanan form sudah menampilkan hasil akhirnya. Salah ketik dan tata bahasa tidak diperbaiki otomatis.</p>
   <div class="note"><b>Isian belum tersimpan sebelum Selesai ditekan.</b> Kalau halaman ditutup sebelum itu, isian yang baru diketik akan hilang.</div>
 </section>
 
@@ -173,7 +179,12 @@ kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:
     <li>Bagian yang direvisi diberi garis dan latar berwarna, dan catatannya tampil tepat di bawahnya. Angka merah di daftar proker menunjukkan jumlah revisi yang belum selesai.</li>
     <li>Setelah pengurus memperbaiki lewat form, <b>penulis revisi</b> memeriksa lalu menekan <span class="btn">Tandai selesai</span> pada catatannya. Catatan menjadi tercoret dan bertanda "✓ Selesai" untuk semua orang. Tekan <span class="btn">Buka lagi</span> kalau ternyata belum beres. Tombol ini hanya muncul di browser penulis revisi; admin juga bisa menandai selesai lewat Kelola web.</li>
   </ol>
-  <p><b>Menghapus revisi sendiri:</b> seperti Tandai selesai, penulis revisi melihat tombol <span class="btn">Hapus</span> pada catatannya (klik dua kali). Tombol ini hanya muncul di HP/laptop dan browser yang dipakai saat mengirim revisi, karena kunci hapusnya tersimpan di browser itu. Orang lain tidak bisa menghapusnya walaupun menulis nama yang sama. Kalau sudah ganti perangkat atau data browser terhapus, minta admin menghapus lewat Kelola web.</p>
+  <h3>Stabilo dan spidol</h3>
+  <ul>
+    <li><b>Stabilo:</b> blok (sorot) kata atau kalimat di halaman LPJ, lalu tekan tombol <span class="btn">🖍 Stabilo + catatan</span> yang muncul. Teks itu diwarnai sesuai warna perevisi, dan catatanmu tampil di bawah bagiannya.</li>
+    <li><b>Spidol:</b> tekan <span class="btn">✏️ Spidol</span> di atas panel, lalu lingkari atau coret langsung di halaman (bisa dengan jari di HP). <span class="btn">Urungkan</span> menghapus coretan terakhir. Tekan <span class="btn">Selesai &amp; tulis catatan</span>, isi catatan, lalu kirim.</li>
+    <li>Stabilo dan coretan terlihat oleh semua orang dan tetap di tempatnya walau dibuka di HP lain atau diperbesar. Saat ditandai selesai, warnanya memudar.</li>
+  </ul>  <p><b>Menghapus revisi sendiri:</b> seperti Tandai selesai, penulis revisi melihat tombol <span class="btn">Hapus</span> pada catatannya (klik dua kali). Tombol ini hanya muncul di HP/laptop dan browser yang dipakai saat mengirim revisi, karena kunci hapusnya tersimpan di browser itu. Orang lain tidak bisa menghapusnya walaupun menulis nama yang sama. Kalau sudah ganti perangkat atau data browser terhapus, minta admin menghapus lewat Kelola web.</p>
   <p>Dokumen di web bisa diperbesar atau diperkecil dengan tombol <span class="btn">−</span> <span class="btn">+</span> di atas tiap panel (klik angka persennya untuk kembali ke 100%), atau dengan Ctrl + scroll / cubit di touchpad. Di HP, cubit layar seperti biasa.</p>
   <p>Kalau ada tulisan "Revisi sedang ditutup", berarti admin sedang menutup revisi; catatan lama tetap bisa dibaca.</p>
 </section>
