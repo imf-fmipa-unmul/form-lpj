@@ -5,227 +5,105 @@
 function gantiTema(){var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("lpj-tema",n)}catch(e){}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <style>
-:root{--navy:#1D4ED8;--navy-2:#2563EB;--orange:#F97316;--amber:#FDBA3B;--teal:#0EA5A4;color-scheme:light;
-  --bg:#F6F9FF;--surface:#fff;--ink:#1B2638;--muted:#5E6B7E;--line:#D5DDE8;--soft:#EEF2F7;--warn:#FFF4E5;--warn-line:#F2C98A;--warn-ink:#5A3A0A}
-:root[data-theme="dark"]{--bg:#0F1828;--surface:#16223A;--ink:#E6ECF5;--muted:#9AA9BE;--line:#2A3A57;--soft:#1C2A44;--warn:#3A2A12;--warn-line:#6B4E1E;--warn-ink:#F3D9AE;--navy:#172C50;color-scheme:dark}
-:root[data-theme="dark"] .band{background:var(--navy)}
-.tema{display:inline-flex;align-items:center;gap:6px;font:700 12px "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 11px;cursor:pointer;transition:background .2s}
-.tema:hover{background:rgba(255,255,255,.26)}
-.tema svg{width:14px;height:14px;transition:transform .4s}
-.tema:hover svg{transform:rotate(-20deg)}
-.tema .ik-matahari{display:none}
-:root[data-theme="dark"] .tema .ik-bulan{display:none}
-:root[data-theme="dark"] .tema .ik-matahari{display:inline}
-:root[data-theme="dark"] .tema .tl::before{content:"Terang"}
-:root[data-theme="dark"] .tema .tl{font-size:0}
-:root[data-theme="dark"] .tema .tl::before{font-size:12px}
-*{box-sizing:border-box}
+:root{--blue:#1D4ED8;--orange:#F97316;--amber:#FDBA3B;--red:#E11D48;color-scheme:light;
+ --bg:#F4F7FC;--surface:#fff;--ink:#16213A;--muted:#5A6A85;--line:#DCE5F2;--soft:#EEF3FA;--warn:#FFF4E5;--warn-line:#F2C98A;--warn-ink:#5A3A0A}
+:root[data-theme="dark"]{--bg:#0E1626;--surface:#15213A;--ink:#E6ECF5;--muted:#9AA9BE;--line:#26365A;--soft:#1B2944;--warn:#3A2A12;--warn-line:#6B4E1E;--warn-ink:#F3D9AE;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif}
 a{color:var(--orange)}
 .band{background:linear-gradient(115deg,#1D4ED8,#2563EB 55%,#0EA5A4);color:#fff}
-.band .in{max-width:1080px;margin:0 auto;padding:28px 16px 24px}
-.band small{color:var(--amber);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-.band h1{margin:4px 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.2}
-.band p{margin:0;color:#C9D5E8;max-width:62ch}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.links a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.08)}
-.links a:hover{background:rgba(255,255,255,.18)}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
-nav.toc{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
-nav.toc b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-nav.toc ol{margin:0;padding-left:20px}
-nav.toc a{color:var(--ink);text-decoration:none}
-nav.toc a:hover{color:var(--orange)}
-main section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;scroll-margin-top:16px}
-main h2{margin:0 0 10px;font-size:21px;display:flex;gap:10px;align-items:baseline}
-main h2 span{color:var(--orange);font-size:15px}
-main h3{margin:18px 0 6px;font-size:16px}
-main p{margin:0 0 10px}
-main ol,main ul{margin:0 0 10px;padding-left:22px}
-main li{margin-bottom:4px}
-.note{background:var(--warn);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
-.note b{color:inherit}
-.kolom{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:10px 0}
-.kolom div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
-.kolom b{display:block}
-kbd{font:600 13px ui-monospace,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-.btn{font-weight:700;background:var(--soft);border-radius:6px;padding:1px 8px;white-space:nowrap}
-@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav.toc{position:static}main section{padding:18px 16px}}
-</style>
-</head><body>
-
-<header class="band"><div class="in">
+.band .in{max-width:1180px;margin:0 auto;padding:34px 16px 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.band small{color:var(--amber);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.band h1{margin:6px 0 8px;font-size:clamp(26px,4.2vw,40px);line-height:1.15;letter-spacing:-.01em}
+.band p{margin:0;color:#D6E2F5;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a,.tema{color:#fff;text-decoration:none;font:700 13px "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 15px;background:rgba(255,255,255,.1);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.links a:hover,.tema:hover{background:rgba(255,255,255,.22)}
+.tema svg{width:14px;height:14px}.tema .ik-matahari{display:none}
+:root[data-theme="dark"] .tema .ik-bulan{display:none}:root[data-theme="dark"] .tema .ik-matahari{display:inline}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 70px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+nav.toc{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;font-size:14px}
+nav.toc b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+nav.toc ol{margin:0;padding:0;list-style:none;counter-reset:b}
+nav.toc li{counter-increment:b}
+nav.toc a{display:flex;gap:10px;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:8px;line-height:1.35}
+nav.toc a::before{content:counter(b);flex:none;width:22px;height:22px;border-radius:6px;background:var(--soft);color:var(--blue);font-weight:800;font-size:12px;display:grid;place-items:center}
+nav.toc a:hover,nav.toc a.on{background:var(--soft);color:var(--orange)}
+main section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:20px;scroll-margin-top:16px}
+main h2{margin:0 0 14px;font-size:24px;display:flex;gap:12px;align-items:center;letter-spacing:-.01em}
+main h2 span{flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#0EA5A4);color:#fff;font-size:16px;display:grid;place-items:center}
+main h3{margin:22px 0 6px;font-size:17px}
+main p{margin:0 0 12px}main ul{margin:0 0 12px;padding-left:22px}main li{margin-bottom:5px}
+.shot{margin:18px 0 8px}
+.shot .zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);cursor:zoom-in;box-shadow:0 8px 28px rgba(16,30,60,.10)}
+.shot img{display:block;width:100%;height:auto}
+.shot.hp .zoom{max-width:340px;margin:0 auto}
+.shot figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px;font-weight:600}
+ol.leg{list-style:none;margin:8px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px}
+ol.leg li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;margin:0;padding:8px 10px;border-radius:10px;background:var(--soft)}
+ol.leg .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:800 12px/24px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--surface)}
+ol.leg b{display:block}
+ol.step{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+ol.step li{counter-increment:s;position:relative;padding:2px 0 10px 40px}
+ol.step li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.note{background:var(--warn);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.alur{display:flex;align-items:stretch;gap:10px;margin:16px 0;flex-wrap:wrap}
+.alur div{flex:1 1 180px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.alur div b{display:block;color:var(--blue)}.alur small{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+.alur i{align-self:center;font-style:normal;font-size:22px;color:var(--orange);font-weight:800}
+.kolom{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:12px 0}
+.kolom div{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;overflow-wrap:anywhere}
+.kolom b{display:block}.kolom small{display:block;color:var(--muted)}
+.btn{font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 8px;white-space:nowrap}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,14,28,.86);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb[hidden]{display:none}.lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.atas{position:fixed;right:16px;bottom:16px;z-index:40;width:42px;height:42px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}nav.toc{position:static}main section{padding:20px 16px}.alur i{transform:rotate(90deg);flex-basis:100%;text-align:center}}
+@media print{.band,.toc,.atas{display:none}.wrap{display:block}main section{break-inside:avoid-page;border:0}}
+</style></head><body>
+<header class="band"><div class="in"><div>
   <small>IMF · HIMAFI · HMGF 2026</small>
-  <h1>Panduan Form LPJ dan Web LPJ Mubes</h1>
-  <p>Cara mengisi laporan pertanggungjawaban lewat form, melihat hasilnya di web, memberi revisi, dan mengelola web.</p>
-  <div class="links">
-    <a href="https://imf-fmipa-unmul.github.io/form-lpj/" target="_blank" rel="noopener">Form isian ↗</a>
-    <a href="https://imf-fmipa-unmul.github.io/lpj-mubes/" target="_blank" rel="noopener">Web LPJ Mubes ↗</a>
-    <a href="https://docs.google.com/document/d/1Y_NWiqW2u1p3NAy8BFDNScq3G44_pRSR1UdHPstVZk4/edit" target="_blank" rel="noopener">Google Doc LPJ ↗</a>
-    <button type="button" class="tema" onclick="gantiTema()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"><svg class="ik-bulan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ik-matahari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tl">Gelap</span></button>
-  </div>
+  <h1>Buku Panduan LPJ Mubes 2026</h1>
+  <p>Panduan bergambar untuk mengisi form LPJ, membaca dan meninjau web LPJ, memberi revisi, serta mengelola web.</p>
+  <div class="links"><a href="https://imf-fmipa-unmul.github.io/form-lpj/">Buka form isian ↗</a><a href="https://imf-fmipa-unmul.github.io/lpj-mubes/">Buka web LPJ ↗</a></div></div>
+  <button type="button" class="tema" onclick="gantiTema()" aria-label="Ganti tema terang/gelap"><svg class="ik-bulan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ik-matahari" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><span class="tl">Tema</span></button>
 </div></header>
-
-<div class="wrap">
-<nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><ol>
-  <li><a href="#alur">Alur singkat</a></li>
-  <li><a href="#proker">Mengisi laporan proker</a></li>
-  <li><a href="#keuangan">Keuangan dan pembulatan</a></li>
-  <li><a href="#lampiran">Lampiran sekretaris &amp; bendahara</a></li>
-  <li><a href="#word">Ketentuan file Word</a></li>
-  <li><a href="#web">Melihat LPJ di web</a></li>
-  <li><a href="#revisi">Memberi revisi</a></li>
-  <li><a href="#kelola">Kelola web (admin)</a></li>
-  <li><a href="#penting">Hal penting</a></li>
-</ol></nav>
-
-<main>
-<section id="alur"><h2><span>1</span>Alur singkat</h2>
-  <p>Ada tiga tempat yang saling tersambung. <b>Form isian</b> dipakai pengurus untuk mengisi laporan. Setiap kali tombol <span class="btn">Selesai</span> ditekan, isian langsung ditulis ke <b>Google Doc LPJ</b>, lalu ikut tampil di <b>web LPJ Mubes</b>. Jadi pengurus cukup mengisi lewat form; Google Doc dan web akan menyesuaikan sendiri.</p>
-  <p>Di web, siapa pun yang membuka link bisa membaca LPJ per lembaga, per jabatan, dan per proker, serta memberi catatan revisi. Pengurus lalu memperbaiki isiannya lewat form.</p>
-</section>
-
-<section id="proker"><h2><span>2</span>Mengisi laporan proker</h2>
-  <ol>
-    <li>Buka form, pilih <b>lembaga</b> (IMF, HIMAFI, atau HMGF), lalu masukkan <b>sandi lembaga</b> yang dibagikan pengurus. Setelah masuk, form hanya menampilkan proker dan lampiran lembaga itu. Sesi tersimpan di browser sampai 12 jam; tekan <span class="btn">Keluar</span> kalau memakai komputer bersama.</li>
-    <li>Pilih <b>jabatan</b> kamu.</li>
-    <li>Klik proker yang mau diisi. Tanda di bawah nama proker menunjukkan statusnya: <i>Belum diisi</i>, <i>Draf belum ditulis</i>, <i>Ada perubahan</i>, atau <i>Tertulis</i> beserta jamnya.</li>
-    <li>Di tab <b>Evaluasi</b>, isi Kondisi Riil, Kendala, dan Saran. Kondisi Riil wajib diisi; ceritakan waktu dan tempat pelaksanaan, rangkaian kegiatan, jumlah peserta, serta dana yang masuk dan terpakai.</li>
-    <li>Unggah <b>foto dokumentasi</b> (boleh beberapa sekaligus) dan beri keterangan singkat di bawah tiap foto.</li>
-    <li>Kalau proker memakai dana, buka tab <b>Keuangan</b> (lihat bagian berikutnya).</li>
-    <li>Periksa pratinjau di sebelah kanan, lalu tekan <span class="btn">Selesai</span>. Tunggu sampai muncul pesan "Tersimpan". Kalau fotonya banyak, prosesnya bisa sampai satu menit.</li>
-  </ol>
-  <p>Isian yang sudah pernah ditulis akan muncul lagi saat proker itu dibuka, jadi bisa diperbaiki kapan saja lalu tekan Selesai lagi. Untuk mengosongkan isian sebuah proker, tekan <span class="btn">Hapus isian</span> dua kali (klik pertama hanya meminta konfirmasi).</p>
-  <p>Kalau muncul kotak masuk lagi dengan pesan "Sesi habis", masukkan sandi lagi. Isian yang sedang diketik tidak hilang; tekan Selesai lagi setelah masuk.</p>
-  <h3>Unggah file untuk lampiran</h3>
-  <p>Setelah file Word atau Excel dipilih, ada dua pilihan:</p>
-  <ul>
-    <li><span class="btn">Tambahkan ke Google Docs (apa adanya)</span>: isi file (tabel, warna, teks tebal, lebar kolom, sel gabungan, foto) langsung ditempel ke bagian lampiran itu di Google Doc dengan format aslinya, <b>menggantikan</b> isi lampiran sebelumnya. Form tidak merapikannya. Di web LPJ tampil teks tabelnya; tampilan aslinya ada di Google Doc.</li>
-    <li><span class="btn">Input di web (dirapikan)</span>: isi masuk ke tabel form, dirapikan ke format LPJ (tanggal, nominal, kas per bulan), diperiksa, lalu tekan Selesai.</li>
-  </ul>
-  <p>Unggah file hanya tersedia untuk <b>lampiran</b>; laporan proker diisi lewat form. Lampiran tabel (surat, inventaris, kas) bisa diisi dari <b>Word</b> atau <b>Excel (.xlsx/.xls/.csv)</b> di halaman lampirannya. Kalau baris pertama berisi judul kolom, kolom dicocokkan dari judulnya (urutan boleh beda; kolom lain seperti tanggal masuk ke keterangan). Foto bukti/nota yang ditempel di baris tabel Word ikut masuk ke baris itu. Lampiran 1.4/1.5 bisa mengambil gambar langsung dari file Word.</p>
-  <p><b>Kas Turunan dan Kas HIMAFI</b> dikelompokkan per bulan secara otomatis dari kolom Waktu: baris judul bulan, transaksinya, baris <b>TOTAL</b> bulan itu, dan baris saldo kas berjalan. Cukup isi transaksinya; baris bulan, TOTAL, dan saldo tidak perlu diketik (kalau ikut tersalin dari file lama, dilewati otomatis).</p>
-  <h3>Menulis evaluasi</h3>
-  <ul>
-    <li>Kotak Kondisi Riil, Kendala, dan Saran punya tombol <span class="btn"><b>B</b></span> (tebal) dan <span class="btn"><i>I</i></span> (miring); bisa juga <kbd>Ctrl+B</kbd> / <kbd>Ctrl+I</kbd>. Teks tebal/miring yang ditempel dari Word ikut terbawa.</li>
-    <li><b>Setiap Enter = paragraf baru.</b> Di Google Doc dan web, tiap paragraf rata kanan-kiri dengan baris pertama menjorok 1,27 cm.</li>
-  </ul>
-  <h3>Format dirapikan otomatis</h3>
-  <p>Tulis dengan gaya apa saja; saat disimpan, formatnya diseragamkan tanpa mengubah isi kalimat:</p>
-  <ul>
-    <li><b>Tanpa poin.</b> Tanda poin di awal baris (<kbd>-</kbd>, <kbd>•</kbd>, <kbd>*</kbd>, <kbd>1.</kbd>, <kbd>a)</kbd>) dihapus. Poin pendek digabung ke paragraf sebelumnya sebagai kalimat (mis. "terdiri atas: Panitia: 46 orang. Delegasi: 16 orang."), judul pendek seperti <kbd>Peserta:</kbd> disambung dengan kalimat sesudahnya, dan poin panjang menjadi paragraf biasa. Supaya enak dibaca, sebaiknya tulis langsung dalam kalimat utuh.</li>
-    <li>Huruf awal paragraf dijadikan kapital dan akhir paragraf diberi titik.</li>
-    <li>Spasi ganda dan spasi sebelum koma/titik dirapikan, misalnya <kbd>hadir ,lalu</kbd> menjadi <kbd>hadir, lalu</kbd>.</li>
-    <li>Kalimat HURUF BESAR SEMUA diubah ke huruf biasa; singkatan seperti IMF, HIMAFI, HMGF, FMIPA, UNMUL, RAB tetap kapital.</li>
-    <li>Di tabel lampiran, tanggal diseragamkan menjadi <kbd>05/12/2026</kbd>. Tulisan seperti "Minggu ke-2 Maret" dibiarkan.</li>
-  </ul>
-  <p>Pratinjau di sebelah kanan form sudah menampilkan hasil akhirnya. Salah ketik dan tata bahasa tidak diperbaiki otomatis.</p>
-  <div class="note"><b>Isian belum tersimpan sebelum Selesai ditekan.</b> Kalau halaman ditutup sebelum itu, isian yang baru diketik akan hilang.</div>
-</section>
-
-<section id="keuangan"><h2><span>3</span>Keuangan dan pembulatan</h2>
-  <p>Di tab Keuangan, centang bahwa proker memakai dana, isi <b>sumber dana</b> beserta nominalnya, lalu tambahkan <b>nota</b>. Setiap nota berisi nama toko, foto nota, dan daftar item (nama, jumlah, satuan, harga satuan). Total dihitung otomatis.</p>
-  <h3>Aturan pembulatan</h3>
-  <p><b>Pembulatan adalah pilihan, tidak otomatis.</b> Di bawah daftar nota ada centang <span class="btn">Bulatkan item nota supaya sisa dana bulat ratusan</span>. Kalau tidak dicentang, semua angka nota ditulis apa adanya. Isian lama yang sudah tersimpan sebelum pilihan ini ada tetap dibulatkan seperti sebelumnya; hilangkan centangnya lalu tekan Selesai kalau tidak ingin dibulatkan.</p>
-  <p>Kalau dicentang: uang terkecil yang ada secara fisik adalah Rp100. Pertama dihitung dulu sisa dana (dana masuk dikurangi total nota). Kalau sisa dana itu sudah bulat ratusan, tidak ada yang dibulatkan. Kalau belum, form mencari sesedikit mungkin item nota yang perlu dibulatkan (pembulatan matematis) supaya sisa dana menjadi bulat.</p>
-  <p>Setiap item yang dibulatkan diberi keterangan sendiri di Lampiran, misalnya <i>*Dibulatkan dari Rp12.550,00 (pecahan Rp50 tidak tersedia secara fisik)</i>. Item yang tidak perlu dibulatkan diberi tanda "dibiarkan". Angka nota asli tidak pernah diubah tanpa keterangan.</p>
-  <p>Hasilnya ditulis ke <b>Lampiran 3</b> (Laporan Keuangan Kegiatan) dengan nomor lampiran yang urut otomatis per lembaga.</p>
-</section>
-
-<section id="lampiran"><h2><span>4</span>Lampiran sekretaris &amp; bendahara</h2>
-  <p>Pilih lembaga lalu jabatan <b>Sekretaris</b> atau <b>Bendahara</b>. Di bawah daftar proker akan muncul daftar lampiran milik jabatan itu. Klik lampiran yang mau diisi.</p>
-  <div class="kolom">
-    <div><b>Lampiran 1 · Sekretaris</b>IMF: 1.1 Surat Keluar, 1.2 Surat Masuk, 1.3 Inventaris, 1.4 Database, 1.5 Matriks &amp; Timeline. HIMAFI: 1.6–1.7. HMGF: 1.8–1.9.</div>
-    <div><b>Lampiran 2 · Bendahara</b>IMF: 2.1 Arus Keuangan. HIMAFI: 2.2 Kas Wajib, 2.3 Kas Turunan, 2.4 Kas HIMAFI. HMGF: 2.5 Kas Wajib, 2.6 Kas Turunan.</div>
-  </div>
-  <p>Tabel lampiran bisa diisi dengan tiga cara: <b>unggah file Word</b> (lihat ketentuan di bawah), <b>tempel dari Excel/Google Sheets</b> (blok baris, salin, tempel, lalu tekan <span class="btn">Masukkan baris</span>), atau <b>ketik langsung</b> dengan <span class="btn">+ Tambah baris</span>. Centang "Ganti semua baris lama" kalau isi lama mau diganti, bukan ditambah.</p>
-  <p>Untuk tabel kas, setiap baris bisa diberi <b>foto bukti/kwitansi</b> lewat tombol <span class="btn">Foto</span>. Baris <b>Jumlah</b> (dan <b>Saldo Akhir</b> untuk kas turunan) dihitung otomatis. Lampiran 1.4 Database dan 1.5 Matriks &amp; Timeline diisi dengan <b>mengunggah gambar</b> (screenshot atau foto), urutannya bisa diatur.</p>
-  <p>Seperti proker, lampiran baru tertulis ke Google Doc setelah <span class="btn">Selesai</span> ditekan, dan bisa dikosongkan lagi dengan <span class="btn">Hapus isian</span>.</p>
-</section>
-
-<section id="word"><h2><span>5</span>Ketentuan file Word</h2>
-  <ol>
-    <li>Format harus <b>.docx</b>. Dari Google Docs: File → Download → Microsoft Word (.docx). File .doc lama dan PDF tidak bisa dibaca.</li>
-    <li><b>Satu file untuk satu lampiran</b>, isinya <b>satu tabel</b>. Kalau ada beberapa tabel, yang dipakai tabel terbesar.</li>
-    <li>Urutan kolom sama dengan tabel lampiran di LPJ. Kolom No boleh ada atau tidak.</li>
-    <li>Baris pertama berisi judul kolom. Satu baris untuk satu surat, barang, atau transaksi. Jangan menggabung (merge) sel di bagian isi.</li>
-    <li>Nominal ditulis angka atau format Rp, misalnya <kbd>150000</kbd> atau <kbd>Rp150.000,00</kbd>. Baris Jumlah/Saldo tidak perlu ditulis; kalau ada, dilewati dan dihitung otomatis.</li>
-    <li>Foto bukti tidak ikut terbaca dari file Word; unggah lewat tombol Foto di tiap baris.</li>
-  </ol>
-  <div class="kolom">
-    <div><b>Surat keluar</b>Tanggal · Nomor Surat · Perihal · Tujuan · Keterangan</div>
-    <div><b>Surat masuk</b>Tanggal · Nomor Surat · Perihal · Asal · Keterangan</div>
-    <div><b>Inventaris</b>Nama Barang · Jumlah · Keterangan</div>
-    <div><b>Arus Keuangan / Kas Wajib</b>Sumber Dana · Pemasukan · Keterangan · (Bukti/Nota)</div>
-    <div><b>Kas Turunan / Kas HIMAFI</b>Waktu · Jumlah pemasukan · Ket. pemasukan · Jumlah pengeluaran · Ket. pengeluaran · (Nota/Kwitansi)</div>
-  </div>
-  <p>Setelah diunggah, isi tabel muncul di form untuk diperiksa dulu. Perbaiki kalau ada yang keliru, lalu tekan Selesai.</p>
-</section>
-
-<section id="web"><h2><span>6</span>Melihat LPJ di web</h2>
-  <p>Buka web LPJ Mubes, lalu tekan tombol <b>☰</b> di kiri atas untuk membuka menu. Pilih <b>lembaga</b>, lalu klik <b>jabatan</b>: daftar <b>Proker</b> (dan <b>Lampiran</b> untuk sekretaris/bendahara) terbuka di bawah jabatan itu. Klik proker untuk membukanya; menu tertutup sendiri. Titik hijau berarti sudah diisi, angka di samping jabatan adalah jumlah proker dan lampirannya.</p>
-  <p>Posisi yang sedang dibuka tampil di bawah judul web, misalnya <i>IMF › Bendahara Umum IMF › 1. KAS WAJIB IMF</i>. Klik nama proker di situ untuk membuka menu lagi.</p>
-  <p>Untuk proker, panel kiri (<b>LPJ</b>) berisi tabel proker dan evaluasinya, panel kanan (<b>SPJ</b>) berisi laporan keuangan dan foto nota. Di HP, pindah panel dengan tombol LPJ / Lampiran. Untuk lampiran sekretaris/bendahara, tabelnya tampil selebar layar.</p>
-  <p>Data diambil langsung dari Google Doc setiap halaman dibuka. Titik hijau di pojok kanan atas berarti data sudah termuat (arahkan kursor ke situ untuk melihat jam pemuatan). Tekan <span class="btn">Perbarui</span> untuk melihat isian terbaru tanpa memuat ulang halaman.</p>
-</section>
-
-<section id="revisi"><h2><span>7</span>Memberi revisi</h2>
-  <ol>
-    <li>Di web, tekan tombol oranye <span class="btn">✏️ Tandai</span> di atas halaman. Revisi <b>hanya</b> bisa diberikan lewat tombol ini; mengklik tabel langsung tidak membuka apa-apa.</li>
-    <li>Pilih alat: <b>▦ Bagian</b> (klik baris/bagian tabel yang mau diberi catatan), <b>¶ Teks</b> (seret kata/kalimat), atau alat gambar (Spidol, Stabilo, Garis, Kotak, Lingkaran, Panah) dan warnanya. Boleh digabung, misalnya pilih bagian lalu lingkari angkanya. Tekan <span class="btn">Selesai &amp; tulis catatan</span>.</li>
-    <li>Kotak revisi muncul di kanan bawah. Isi <b>nama kamu</b> dan <b>catatan revisi</b>, lalu tekan <span class="btn">Kirim revisi</span>. Nama diingat di browser, jadi berikutnya tidak perlu diketik lagi.</li>
-    <li>Setiap perevisi otomatis mendapat <b>warna sendiri</b> (urutan orang pertama merah, kedua biru, ketiga hijau, dan seterusnya). Warna itu sama di HP siapa pun.</li>
-    <li>Bagian yang direvisi diberi garis dan latar berwarna, dan catatannya tampil tepat di bawahnya. Angka merah di daftar proker menunjukkan jumlah revisi yang belum selesai.</li>
-    <li>Setelah pengurus memperbaiki lewat form, <b>penulis revisi</b> memeriksa lalu menekan <span class="btn">Tandai selesai</span> pada catatannya. Catatan menjadi tercoret dan bertanda "✓ Selesai" untuk semua orang. Tekan <span class="btn">Buka lagi</span> kalau ternyata belum beres. Tombol ini hanya muncul di browser penulis revisi; admin juga bisa menandai selesai lewat Kelola web.</li>
-  </ol>
-  <h3>Stabilo dan spidol</h3>
-  <ul>
-    <li><b>Stabilo:</b> blok (sorot) kata atau kalimat di halaman LPJ, lalu pilih warna dan tekan tombol <span class="btn">🖍 Stabilo + catatan</span> yang muncul. Teks itu diwarnai sesuai warna perevisi, dan catatanmu tampil di bawah bagiannya.</li>
-    <li><b>Tandai:</b> tekan <span class="btn">✏️ Tandai</span> di atas panel, pilih alat dan warna, lalu tandai langsung di halaman (bisa dengan jari di HP):
-      <b>Spidol</b> (coretan bebas), <b>Stabilo</b> (sapuan lebar transparan), <b>Teks</b> (seret di atas kata/kalimat yang ingin ditandai; yang ditandai hanya bagian yang diseret, dirapikan ke kata utuh), <b>Garis</b> (coret/garis bawah), <b>Kotak</b>, <b>Lingkaran</b>, dan <b>Panah</b>. Ada 7 warna cepat dan tombol warna pelangi untuk memilih warna lain; pilihan warna diingat di browser. <span class="btn">Urungkan</span> menghapus tanda terakhir. Tekan <span class="btn">Selesai &amp; tulis catatan</span>, isi catatan, lalu kirim.</li>
-    <li>Stabilo dan coretan terlihat oleh semua orang dan tetap di tempatnya walau dibuka di HP lain atau diperbesar. Saat ditandai selesai, warnanya memudar.</li>
-  </ul>  <p><b>Menghapus revisi sendiri:</b> seperti Tandai selesai, penulis revisi melihat tombol <span class="btn">Hapus</span> pada catatannya (klik dua kali). Tombol ini hanya muncul di HP/laptop dan browser yang dipakai saat mengirim revisi, karena kunci hapusnya tersimpan di browser itu. Orang lain tidak bisa menghapusnya walaupun menulis nama yang sama. Kalau sudah ganti perangkat atau data browser terhapus, minta admin menghapus lewat Kelola web.</p>
-  <p>Dokumen di web bisa diperbesar atau diperkecil dengan tombol <span class="btn">−</span> <span class="btn">+</span> di atas tiap panel (klik angka persennya untuk kembali ke 100%), atau dengan Ctrl + scroll / cubit di touchpad. Di HP, cubit layar seperti biasa.</p>
-  <p>Kalau ada tulisan "Revisi sedang ditutup", berarti admin sedang menutup revisi; catatan lama tetap bisa dibaca.</p>
-</section>
-
-<section id="kelola"><h2><span>8</span>Kelola web (admin)</h2>
-  <p>Kelola web ada di <b>web LPJ Mubes</b>: buka menu <b>☰</b>, lalu tekan <span class="btn">Kelola web</span> di bagian paling bawah menu. Menu ini dikunci <b>PIN admin</b> dan dipakai untuk mengelola web tanpa menyentuh isi Google Doc. Sesi admin berlaku sampai tab browser ditutup; tekan <span class="btn">Keluar admin</span> kalau memakai perangkat orang lain.</p>
-  <h3>Tab Revisi</h3>
-  <p>Semua revisi dari semua proker dan lampiran dalam satu daftar, terbaru di atas. Bisa disaring per lembaga, status, perevisi, atau dicari dengan kata kunci. Setiap revisi bisa ditandai selesai, dibuka lagi, atau <b>dihapus</b> (klik dua kali). Hapus hanya untuk revisi yang salah tulis, iseng, atau tidak relevan.</p>
-  <h3>Tab Tampilan web</h3>
-  <ul>
-    <li><b>Revisi dibuka</b>: matikan untuk menutup revisi sementara, misalnya setelah batas waktu.</li>
-    <li><b>Pengumuman</b>: teks yang tampil di bagian atas web. Kosongkan untuk menghilangkan.</li>
-    <li><b>Isi yang ditampilkan</b>: hilangkan centang untuk menyembunyikan proker atau lampiran tertentu dari web (misalnya yang belum final). Isinya di Google Doc tidak berubah.</li>
-    <li><b>Nama pengurus</b>: ubah nama yang tampil di web. Kosongkan untuk memakai nama bawaan.</li>
-  </ul>
-  <p>Tekan <span class="btn">Simpan tampilan web</span>. Web langsung memuat ulang data dengan setelan baru.</p>
-  <h3>Mode perbaikan</h3>
-  <p>Di bagian atas tab Tampilan web ada <b>Mode perbaikan</b> dengan dua pilihan: <b>Tutup form isian</b> dan <b>Tutup web LPJ</b>, plus pesan untuk pengguna (misalnya jam buka lagi). Nyalakan sebelum ada pembaruan, lalu tekan Simpan tampilan web.</p>
-  <ul>
-    <li><b>Form ditutup:</b> yang baru membuka form melihat layar "Form sedang dalam perbaikan". Yang sedang mengisi melihat pemberitahuan kuning; isiannya tidak hilang selama halaman tidak ditutup, dan tombol Selesai aktif lagi otomatis setelah perbaikan selesai.</li>
-    <li><b>Web ditutup:</b> pengunjung melihat layar "Web LPJ sedang dalam perbaikan"; revisi juga tidak bisa dikirim. Tombol <span class="btn">Kelola web</span> tetap ada di layar itu untuk admin mematikan mode perbaikan.</li>
-    <li>Halaman dicek tiap menit dan terbuka lagi sendiri setelah mode perbaikan dimatikan.</li>
-    <li><b>Admin tetap bisa masuk.</b> Di web LPJ: tekan <span class="btn">Kelola web</span> di layar perbaikan dan masukkan PIN, isi web langsung tampil dengan pita kuning "Mode perbaikan aktif". Di form: buka <b>Masuk sebagai admin</b> di layar perbaikan, masukkan PIN, lalu masuk dengan sandi lembaga seperti biasa untuk menguji isian.</li>
-  </ul>
-  <h3>Rapikan Google Doc</h3>
-  <p>Di tab Keamanan ada tombol <span class="btn">Tulis ulang semua ke Google Doc</span>. Gunakan setelah format penulisan diperbarui: semua evaluasi dan dokumentasi yang sudah tersimpan ditulis ulang ke Google Doc dengan format terbaru (paragraf menjorok, tebal/miring, rata atas, keterangan foto di bawah foto). Isinya tidak berubah.</p>
-  <h3>Tab Keamanan</h3>
-  <p><b>PIN admin</b>: ganti PIN (6–12 angka). Bagikan PIN hanya ke pengurus yang ikut mengelola. Kalau PIN salah dimasukkan berkali-kali, menu terkunci sementara selama 10 menit.</p>
-  <p><b>Sandi form isian per lembaga</b>: pilih lembaga, ketik sandi baru (6–40 karakter), lalu tekan <span class="btn">Ganti sandi</span>. Pengurus lembaga itu harus masuk lagi ke form dengan sandi baru, jadi bagikan sandinya ke mereka.</p>
-</section>
-
-<section id="penting"><h2><span>9</span>Hal penting</h2>
-  <ul>
-    <li><b>Jangan mengedit tabel proker (bagian evaluasi), Lampiran 1, 2, dan 3 langsung di Google Doc.</b> Bagian itu ditulis ulang setiap Selesai ditekan, jadi editan langsung akan tertimpa. Semua perubahan lewat form.</li>
-    <li>Sandi lembaga hanya membuka proker dan lampiran lembaga itu. Jangan bagikan sandi lembaga lain atau PIN admin ke grup umum.</li>
-    <li>Kalau dua orang menekan Selesai bersamaan, keduanya diproses bergiliran; tidak saling menimpa.</li>
-    <li>Foto dokumentasi, nota, dan bukti yang tampil di web bisa dilihat siapa pun yang punya link web.</li>
-    <li>Google Doc sebaiknya dibagikan sebagai <b>Pelihat</b>, bukan Editor, supaya tidak ada yang mengedit langsung.</li>
-    <li>Kalau muncul pesan gagal di form, coba tekan Selesai sekali lagi. Kalau masih gagal, catat pesannya dan laporkan ke pengelola form.</li>
-  </ul>
-</section>
-</main>
-</div>
+<div class="wrap"><nav class="toc" aria-label="Daftar isi"><b>Daftar isi</b><ol><li><a href="#alur">Mengenal sistem LPJ</a></li><li><a href="#masuk">Masuk ke form isian</a></li><li><a href="#evaluasi">Mengisi evaluasi proker</a></li><li><a href="#keuangan">Keuangan dan pembulatan</a></li><li><a href="#lampiran">Lampiran sekretaris dan bendahara</a></li><li><a href="#web">Membaca LPJ di web</a></li><li><a href="#revisi">Menandai dan memberi revisi</a></li><li><a href="#admin">Kelola web (khusus admin)</a></li><li><a href="#penting">Hal penting</a></li></ol></nav><main><section id="alur"><h2><span>1</span>Mengenal sistem LPJ</h2>
+<p>Sistem LPJ Mubes 2026 terdiri atas tiga bagian yang saling tersambung. Pengurus mengisi laporan lewat <b>form isian</b>. Setiap kali tombol <span class="btn">Selesai</span> ditekan, isian langsung ditulis ke <b>Google Doc LPJ</b>, lalu tampil di <b>web LPJ Mubes</b> untuk dibaca dan ditinjau.</p>
+<div class="alur"><div><b>1 · Form isian</b><small>Pengurus mengisi evaluasi, dokumentasi, keuangan, dan lampiran</small></div><i>→</i>
+<div><b>2 · Google Doc LPJ</b><small>Ditulis otomatis dengan format REVATUR</small></div><i>→</i>
+<div><b>3 · Web LPJ Mubes</b><small>Dibaca semua orang; peninjau yang diberi izin bisa menandai revisi</small></div></div>
+<div class="kolom"><div><b>Form isian</b><a href="https://imf-fmipa-unmul.github.io/form-lpj/">https://imf-fmipa-unmul.github.io/form-lpj/</a><small>Untuk pengurus, masuk dengan sandi lembaga.</small></div>
+<div><b>Web LPJ Mubes</b><a href="https://imf-fmipa-unmul.github.io/lpj-mubes/">https://imf-fmipa-unmul.github.io/lpj-mubes/</a><small>Untuk semua peninjau. Admin mengelola web lewat menu ☰.</small></div></div>
+<p>Panduan ini memakai tangkapan layar asli. Lingkaran merah bernomor pada gambar menunjukkan tombol yang dijelaskan di bawahnya. Klik gambar untuk memperbesar.</p></section><section id="masuk"><h2><span>2</span>Masuk ke form isian</h2><figure class="shot"><button type="button" class="zoom" data-src="panduan-img/form-1-masuk.webp" aria-label="Perbesar gambar 1"><img src="panduan-img/form-1-masuk.webp" alt="Gambar 1. Layar masuk form isian" loading="lazy"></button><figcaption>Gambar 1. Layar masuk form isian</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Pilih lembaga.</b> IMF, HIMAFI, atau HMGF. Setelah masuk, form hanya menampilkan proker dan lampiran milik lembaga itu.</div></li><li><span class="n">2</span><div><b>Ketik sandi lembaga.</b> Sandi dibagikan oleh pengurus/admin. Jangan dibagikan ke grup umum.</div></li><li><span class="n">3</span><div><b>Tekan Masuk.</b> Sesi tersimpan di browser selama 12 jam. Tekan Keluar di pojok kanan atas bila memakai perangkat bersama.</div></li></ol><div class="note">Kalau muncul pesan <b>Sesi habis</b>, masukkan sandi lagi. Isian yang sedang diketik tidak hilang selama halaman tidak ditutup.</div></section><section id="evaluasi"><h2><span>3</span>Mengisi evaluasi proker</h2><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/form-2-evaluasi.webp" aria-label="Perbesar gambar 2"><img src="panduan-img/form-2-evaluasi.webp" alt="Gambar 2. Halaman isian proker, tab Evaluasi" loading="lazy"></button><figcaption>Gambar 2. Halaman isian proker, tab Evaluasi</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Lembaga yang sedang dibuka.</b> Sesuai sandi yang dipakai saat masuk.</div></li><li><span class="n">2</span><div><b>Pilih jabatan.</b> Daftar proker di bawahnya menyesuaikan jabatan yang dipilih.</div></li><li><span class="n">3</span><div><b>Kartu proker dan statusnya.</b> Klik proker yang mau diisi. Label di bawah nama proker: <i>Belum diisi</i>, <i>Draf belum ditulis</i>, <i>Sementara</i> (disimpan sementara), <i>Ada perubahan</i>, atau <i>Tertulis</i> beserta jamnya.</div></li><li><span class="n">4</span><div><b>Tab Evaluasi.</b> Berisi Kondisi Riil, Kendala, Saran, dan Dokumentasi.</div></li><li><span class="n">5</span><div><b>Tab Keuangan.</b> Sumber dana dan nota belanja (lihat bab Keuangan).</div></li><li><span class="n">6</span><div><b>Muat draf dari file (.json).</b> Untuk memuat draf yang disiapkan pengelola. Isian belum tersimpan sebelum Simpan sementara atau Selesai ditekan.</div></li><li><span class="n">7</span><div><b>Tombol B dan I.</b> Menebalkan dan memiringkan tulisan (bisa juga Ctrl+B / Ctrl+I). Setiap Enter menjadi paragraf baru.</div></li><li><span class="n">8</span><div><b>Pratinjau Google Doc.</b> Menampilkan hasil akhir di Bab 3 (tabel proker) dan Lampiran 3 (keuangan) sebelum ditulis.</div></li><li><span class="n">9</span><div><b>Simpan sementara.</b> Menyimpan isian ke server tanpa menulis ke Google Doc dan web LPJ. Bisa dilanjutkan kapan saja dari perangkat mana pun.</div></li><li><span class="n">10</span><div><b>Selesai.</b> Menulis evaluasi dan keuangan proker ini ke Google Doc, lalu tampil di web LPJ. Tunggu sampai muncul pesan <i>Tersimpan</i>.</div></li><li><span class="n">11</span><div><b>Keluar.</b> Mengakhiri sesi lembaga di browser ini.</div></li></ol><ol class="step"><li>Pilih jabatan, lalu klik proker yang mau diisi.</li><li>Isi <b>Kondisi Riil</b> (wajib): waktu dan tempat, rangkaian kegiatan, jumlah peserta, serta dana masuk dan realisasinya. Lalu isi <b>Kendala</b> dan <b>Saran</b>.</li><li>Unggah foto dokumentasi dan beri keterangan (lihat gambar berikut).</li><li>Kalau proker memakai dana, buka tab <b>Keuangan</b>.</li><li>Periksa pratinjau di kanan. Belum final? Tekan <span class="btn">Simpan sementara</span>. Sudah final? Tekan <span class="btn">Selesai</span>.</li></ol><figure class="shot"><button type="button" class="zoom" data-src="panduan-img/form-3-dokumentasi.webp" aria-label="Perbesar gambar 3"><img src="panduan-img/form-3-dokumentasi.webp" alt="Gambar 3. Dokumentasi kegiatan" loading="lazy"></button><figcaption>Gambar 3. Dokumentasi kegiatan</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Area unggah foto.</b> Tarik foto ke kotak ini atau klik untuk memilih. Boleh beberapa foto sekaligus; foto diperkecil otomatis.</div></li><li><span class="n">2</span><div><b>Keterangan foto.</b> Tulis keterangan singkat, misalnya <i>Pembukaan</i>. Di Google Doc dan web, keterangan tampil di bawah foto.</div></li><li><span class="n">3</span><div><b>Hapus foto.</b> Menghapus foto dari isian.</div></li></ol><p>Setelah proker pernah ditulis, muncul tombol <span class="btn">Hapus isian</span> di sebelah kiri tombol Simpan sementara. Tombol ini mengosongkan isian proker di Google Doc dan web; klik dua kali untuk memastikan.</p>
+<h3>Format dirapikan otomatis</h3>
+<p>Tulis dengan gaya apa saja. Saat disimpan, format diseragamkan tanpa mengubah isi kalimat:</p>
+<ul><li><b>Tanpa poin.</b> Tanda poin di awal baris (-, •, 1., a)) dihapus dan isinya digabung menjadi paragraf. Sebaiknya langsung tulis kalimat utuh.</li>
+<li>Huruf awal paragraf dijadikan kapital dan akhir paragraf diberi titik; spasi ganda dirapikan.</li>
+<li>Kalimat HURUF BESAR SEMUA diubah ke huruf biasa; singkatan seperti IMF, HIMAFI, HMGF, FMIPA, RAB tetap kapital.</li>
+<li>Paragraf di Google Doc dan web rata kanan-kiri dengan baris pertama menjorok 1,27 cm.</li></ul>
+<div class="note"><b>Simpan sementara</b> tidak mengubah Google Doc maupun web. Yang tertulis di Doc tetap versi terakhir yang ditekan <b>Selesai</b>. Di tab Evaluasi muncul pemberitahuan kuning selama isian masih berupa simpanan sementara.</div></section><section id="keuangan"><h2><span>4</span>Keuangan dan pembulatan</h2><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/form-4-keuangan.webp" aria-label="Perbesar gambar 4"><img src="panduan-img/form-4-keuangan.webp" alt="Gambar 4. Tab Keuangan" loading="lazy"></button><figcaption>Gambar 4. Tab Keuangan</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Kegiatan ini memakai dana.</b> Centang bila proker memakai dana. Tanpa centang, Lampiran 3 untuk proker ini tidak dibuat.</div></li><li><span class="n">2</span><div><b>Dana masuk.</b> Isi sumber dana dan nominalnya. Tambah baris untuk sumber dana lain.</div></li><li><span class="n">3</span><div><b>Muat draf dari file (.json).</b> Memuat draf nota yang disiapkan pengelola untuk diperiksa sebelum disimpan.</div></li><li><span class="n">4</span><div><b>Nama toko.</b> Tulis nama toko di nota. Bila nota tidak mencantumkan nama toko, tulis tanda “-”.</div></li><li><span class="n">5</span><div><b>Item nota.</b> Nama barang, jumlah, satuan, dan harga satuan. Total dihitung otomatis.</div></li><li><span class="n">6</span><div><b>Pratinjau Lampiran 3.</b> Menampilkan laporan keuangan persis seperti di Google Doc.</div></li></ol><figure class="shot"><button type="button" class="zoom" data-src="panduan-img/form-5-pembulatan.webp" aria-label="Perbesar gambar 5"><img src="panduan-img/form-5-pembulatan.webp" alt="Gambar 5. Tambah nota, pembulatan, dan ringkasan" loading="lazy"></button><figcaption>Gambar 5. Tambah nota, pembulatan, dan ringkasan</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Tambah nota.</b> Setiap nota berisi nama toko, foto nota, dan daftar item.</div></li><li><span class="n">2</span><div><b>Bulatkan item nota.</b> Pilihan, tidak otomatis. Centang bila sisa dana perlu bulat ratusan rupiah.</div></li><li><span class="n">3</span><div><b>Ringkasan hitungan.</b> Total dana masuk, total nota, sisa dana sebelum dan sesudah pembulatan.</div></li></ol><h3>Aturan pembulatan</h3>
+<p>Uang terkecil yang ada secara fisik adalah Rp100. Form menghitung sisa dana terlebih dahulu (dana masuk dikurangi total nota). Kalau sisa dana sudah bulat ratusan, tidak ada yang dibulatkan. Kalau belum, form memilih sesedikit mungkin item nota untuk dibulatkan secara matematis. Setiap item yang dibulatkan diberi keterangan <i>*Dibulatkan dari Rp…</i> di Lampiran 3, sehingga angka asli nota tetap terlihat.</p></section><section id="lampiran"><h2><span>5</span>Lampiran sekretaris dan bendahara</h2><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/form-6-lampiran.webp" aria-label="Perbesar gambar 6"><img src="panduan-img/form-6-lampiran.webp" alt="Gambar 6. Mengisi lampiran tabel" loading="lazy"></button><figcaption>Gambar 6. Mengisi lampiran tabel</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Pilih lampiran.</b> Muncul setelah memilih jabatan Sekretaris atau Bendahara.</div></li><li><span class="n">2</span><div><b>Unggah file Word (.docx).</b> Setelah memilih file, ada dua pilihan: <i>Tambahkan ke Google Docs (apa adanya)</i> atau <i>Input di web (dirapikan)</i>.</div></li><li><span class="n">3</span><div><b>Unggah Excel (.xlsx).</b> Kolom dicocokkan dari judul kolom di baris pertama.</div></li><li><span class="n">4</span><div><b>Tempel dari Excel/Google Sheets.</b> Blok baris, salin, tempel, lalu tekan Masukkan baris.</div></li><li><span class="n">5</span><div><b>Tambah baris.</b> Mengetik baris satu per satu.</div></li><li><span class="n">6</span><div><b>Ganti semua baris lama.</b> Centang bila isi lama ingin diganti, bukan ditambah.</div></li><li><span class="n">7</span><div><b>Selesai.</b> Menulis lampiran ke Google Doc.</div></li></ol><div class="kolom"><div><b>Lampiran 1 · Sekretaris</b>IMF 1.1–1.5 (surat keluar, surat masuk, inventaris, database, matriks), HIMAFI 1.6–1.7, HMGF 1.8–1.9.</div>
+<div><b>Lampiran 2 · Bendahara</b>IMF 2.1 Arus Keuangan; HIMAFI 2.2 Kas Wajib, 2.3 Kas Turunan, 2.4 Kas HIMAFI; HMGF 2.5–2.6.</div></div>
+<h3>Ketentuan file Word dan Excel</h3>
+<ul><li>Format .docx (Google Docs: File → Download → Microsoft Word). File .doc lama dan PDF tidak bisa dibaca.</li>
+<li>Satu file untuk satu lampiran; baris pertama berisi judul kolom; satu baris untuk satu surat, barang, atau transaksi; jangan menggabung sel di bagian isi.</li>
+<li>Nominal boleh ditulis 150000 atau Rp150.000,00. Baris Jumlah dan Saldo dihitung otomatis.</li>
+<li>Kas Turunan dan Kas HIMAFI dikelompokkan per bulan secara otomatis dari kolom Waktu.</li>
+<li>Tanggal di tabel diseragamkan menjadi format 05/12/2026.</li></ul></section><section id="web"><h2><span>6</span>Membaca LPJ di web</h2><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-1-tampilan.webp" aria-label="Perbesar gambar 7"><img src="panduan-img/web-1-tampilan.webp" alt="Gambar 7. Tampilan web LPJ Mubes" loading="lazy"></button><figcaption>Gambar 7. Tampilan web LPJ Mubes</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Menu ☰.</b> Membuka daftar lembaga, jabatan, dan proker.</div></li><li><span class="n">2</span><div><b>Posisi yang sedang dibuka.</b> Misalnya IMF › Ketua Umum IMF › 1. Rapat Kerja. Klik nama proker untuk membuka menu lagi.</div></li><li><span class="n">3</span><div><b>Tema Gelap / Terang.</b> Pilihan tema diingat di browser.</div></li><li><span class="n">4</span><div><b>Panduan.</b> Membuka halaman panduan ini.</div></li><li><span class="n">5</span><div><b>Status data dan Perbarui.</b> Titik hijau berarti data sudah termuat. Tekan Perbarui untuk melihat isian terbaru tanpa memuat ulang halaman.</div></li><li><span class="n">6</span><div><b>Panel LPJ.</b> Tabel proker (Bab 3) beserta evaluasi dan dokumentasinya.</div></li><li><span class="n">7</span><div><b>Tandai.</b> Untuk memberi revisi; hanya bagi peninjau yang diberi izin (lihat bab Menandai dan revisi).</div></li><li><span class="n">8</span><div><b>Perbesar / perkecil.</b> Tombol − dan +; klik angka persen untuk kembali ke 100%. Bisa juga Ctrl + scroll atau cubit layar.</div></li><li><span class="n">9</span><div><b>Panel SPJ / Lampiran.</b> Laporan keuangan beserta foto nota.</div></li></ol><figure class="shot"><button type="button" class="zoom" data-src="panduan-img/web-2-menu.webp" aria-label="Perbesar gambar 8"><img src="panduan-img/web-2-menu.webp" alt="Gambar 8. Menu lembaga, jabatan, dan proker" loading="lazy"></button><figcaption>Gambar 8. Menu lembaga, jabatan, dan proker</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Lembaga.</b> IMF, HIMAFI, atau HMGF. Klik untuk membuka daftar jabatan.</div></li><li><span class="n">2</span><div><b>Jabatan.</b> Angka di samping jabatan adalah jumlah proker dan lampirannya.</div></li><li><span class="n">3</span><div><b>Proker.</b> Titik hijau berarti proker sudah diisi. Klik untuk membukanya; menu tertutup sendiri.</div></li><li><span class="n">4</span><div><b>Kelola web.</b> Khusus admin, dikunci PIN (lihat bab Kelola web).</div></li></ol><figure class="shot hp"><button type="button" class="zoom" data-src="panduan-img/web-3-hp.webp" aria-label="Perbesar gambar 9"><img src="panduan-img/web-3-hp.webp" alt="Gambar 9. Tampilan di HP (posisi tegak)" loading="lazy"></button><figcaption>Gambar 9. Tampilan di HP (posisi tegak)</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>LPJ / Lampiran.</b> Di HP posisi tegak, panel LPJ dan Lampiran ditampilkan bergantian. Tekan tombol ini untuk berpindah.</div></li><li><span class="n">2</span><div><b>Menu ☰.</b> Sama seperti di laptop.</div></li><li><span class="n">3</span><div><b>Tandai.</b> Bisa dipakai dengan jari.</div></li></ol><div class="note">HP, iPad, atau tablet dalam <b>posisi mendatar (landscape)</b> menampilkan web seperti di laptop: panel LPJ dan Lampiran berdampingan.</div></section><section id="revisi"><h2><span>7</span>Menandai dan memberi revisi</h2><p>Semua orang bisa membaca LPJ. Menandai dan memberi revisi hanya untuk peninjau yang <b>diberi izin oleh admin</b>.</p><figure class="shot"><button type="button" class="zoom" data-src="panduan-img/web-4-izin.webp" aria-label="Perbesar gambar 10"><img src="panduan-img/web-4-izin.webp" alt="Gambar 10. Meminta izin menandai" loading="lazy"></button><figcaption>Gambar 10. Meminta izin menandai</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Nama lengkap.</b> Tulis nama lengkap sesuai identitas. Nama ini dipakai di setiap revisi dan tidak bisa diganti sendiri.</div></li><li><span class="n">2</span><div><b>Minta izin.</b> Permintaan dikirim ke admin. Tekan <i>Cek lagi</i> setelah admin menyetujui; setelah disetujui, tombol Tandai langsung bisa dipakai.</div></li></ol><div class="note">Izin tersimpan di browser yang dipakai saat meminta. Kalau berganti HP atau laptop, minta izin lagi dari perangkat itu.</div><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-5-alat.webp" aria-label="Perbesar gambar 11"><img src="panduan-img/web-5-alat.webp" alt="Gambar 11. Alat penanda" loading="lazy"></button><figcaption>Gambar 11. Alat penanda</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Bagian.</b> Klik baris atau bagian tabel yang mau diberi catatan.</div></li><li><span class="n">2</span><div><b>Teks.</b> Seret di atas kata atau kalimat; yang ditandai hanya bagian yang diseret.</div></li><li><span class="n">3</span><div><b>Spidol.</b> Coretan bebas.</div></li><li><span class="n">4</span><div><b>Stabilo.</b> Sapuan lebar transparan.</div></li><li><span class="n">5</span><div><b>Garis, Kotak, Lingkaran, Panah.</b> Bentuk untuk menunjuk angka atau bagian tertentu.</div></li><li><span class="n">6</span><div><b>Warna cepat.</b> Tujuh warna siap pakai; pilihan warna diingat di browser.</div></li><li><span class="n">7</span><div><b>Warna lain.</b> Memilih warna bebas.</div></li><li><span class="n">8</span><div><b>Urungkan.</b> Menghapus tanda terakhir.</div></li><li><span class="n">9</span><div><b>Batal.</b> Keluar dari mode Tandai tanpa menyimpan.</div></li><li><span class="n">10</span><div><b>Selesai &amp; tulis catatan.</b> Lanjut ke kotak catatan revisi.</div></li></ol><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-6-revisi.webp" aria-label="Perbesar gambar 12"><img src="panduan-img/web-6-revisi.webp" alt="Gambar 12. Catatan revisi dan kotak kirim revisi" loading="lazy"></button><figcaption>Gambar 12. Catatan revisi dan kotak kirim revisi</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Tandai selesai.</b> Tekan setelah pengurus memperbaiki; catatan menjadi tercoret dan bertanda ✓ Selesai. Tekan <i>Buka lagi</i> bila belum beres.</div></li><li><span class="n">2</span><div><b>Hapus.</b> Menghapus revisi sendiri (klik dua kali). Hanya muncul di browser yang dipakai saat mengirim.</div></li><li><span class="n">3</span><div><b>Nama perevisi.</b> Terisi otomatis sesuai nama di izin.</div></li><li><span class="n">4</span><div><b>Catatan revisi.</b> Tulis apa yang perlu diperbaiki.</div></li><li><span class="n">5</span><div><b>Kirim revisi.</b> Catatan tampil di bawah bagian yang ditandai dengan warna perevisi.</div></li></ol><p>Setiap perevisi mendapat warna sendiri. Angka merah di daftar proker menunjukkan jumlah revisi yang belum selesai. Pengurus memperbaiki isian lewat form, lalu perevisi menekan <b>Tandai selesai</b>.</p></section><section id="admin"><h2><span>8</span>Kelola web (khusus admin)</h2><p>Buka menu ☰ di web LPJ, lalu tekan <b>Kelola web</b> di bagian bawah menu. Menu ini dikunci PIN admin dan dipakai untuk mengelola web tanpa menyentuh isi Google Doc.</p><figure class="shot"><button type="button" class="zoom" data-src="panduan-img/web-7-admin-masuk.webp" aria-label="Perbesar gambar 13"><img src="panduan-img/web-7-admin-masuk.webp" alt="Gambar 13. Masuk Kelola web" loading="lazy"></button><figcaption>Gambar 13. Masuk Kelola web</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>PIN admin.</b> 6–12 angka. Bila salah berkali-kali, menu terkunci 10 menit.</div></li><li><span class="n">2</span><div><b>Masuk.</b> Sesi admin berlaku sampai tab browser ditutup.</div></li></ol><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-8-admin-revisi.webp" aria-label="Perbesar gambar 14"><img src="panduan-img/web-8-admin-revisi.webp" alt="Gambar 14. Tab Revisi" loading="lazy"></button><figcaption>Gambar 14. Tab Revisi</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Revisi.</b> Semua revisi dari semua proker dan lampiran, terbaru di atas.</div></li><li><span class="n">2</span><div><b>Izin menandai.</b> Daftar permintaan izin; angka dalam kurung adalah yang masih menunggu.</div></li><li><span class="n">3</span><div><b>Tampilan web.</b> Pengumuman, mode perbaikan, isi yang ditampilkan, nama pengurus.</div></li><li><span class="n">4</span><div><b>Keamanan.</b> PIN admin, sandi form, dan penulisan ulang Google Doc.</div></li><li><span class="n">5</span><div><b>Keluar admin.</b> Gunakan bila memakai perangkat orang lain.</div></li><li><span class="n">6</span><div><b>Saringan.</b> Saring per lembaga, status, perevisi, atau cari kata kunci.</div></li><li><span class="n">7</span><div><b>Selesai.</b> Menandai revisi selesai (atau membukanya lagi).</div></li><li><span class="n">8</span><div><b>Hapus.</b> Hanya untuk revisi yang salah tulis atau tidak relevan (klik dua kali).</div></li></ol><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-9-admin-izin.webp" aria-label="Perbesar gambar 15"><img src="panduan-img/web-9-admin-izin.webp" alt="Gambar 15. Tab Izin menandai" loading="lazy"></button><figcaption>Gambar 15. Tab Izin menandai</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Setujui.</b> Peninjau langsung bisa memakai Tandai setelah menekan Cek lagi.</div></li><li><span class="n">2</span><div><b>Tolak.</b> Untuk permintaan yang tidak dikenal atau tidak berhak.</div></li><li><span class="n">3</span><div><b>Cabut.</b> Menghentikan izin yang sudah diberikan; revisi lamanya tetap ada.</div></li><li><span class="n">4</span><div><b>Hapus.</b> Menghapus permintaan dari daftar.</div></li><li><span class="n">5</span><div><b>Muat ulang.</b> Memeriksa permintaan baru.</div></li></ol><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-10-admin-tampilan.webp" aria-label="Perbesar gambar 16"><img src="panduan-img/web-10-admin-tampilan.webp" alt="Gambar 16. Tab Tampilan web" loading="lazy"></button><figcaption>Gambar 16. Tab Tampilan web</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>Tutup form isian.</b> Mode perbaikan untuk form: pengurus yang sedang mengisi tidak kehilangan isian; penyimpanan ditunda.</div></li><li><span class="n">2</span><div><b>Tutup web LPJ.</b> Pengunjung melihat layar <i>Web LPJ sedang dalam perbaikan</i>; admin tetap bisa masuk.</div></li><li><span class="n">3</span><div><b>Pesan untuk pengguna.</b> Misalnya jam web dibuka lagi.</div></li><li><span class="n">4</span><div><b>Revisi dibuka.</b> Matikan untuk menutup revisi sementara; revisi lama tetap tampil.</div></li><li><span class="n">5</span><div><b>Pengumuman di web.</b> Teks di bagian atas web. Kosongkan untuk menghilangkan.</div></li><li><span class="n">6</span><div><b>Isi yang ditampilkan.</b> Hilangkan centang untuk menyembunyikan proker atau lampiran dari web.</div></li><li><span class="n">7</span><div><b>Nama pengurus di web.</b> Mengubah nama yang tampil. Kosongkan untuk memakai nama bawaan.</div></li><li><span class="n">8</span><div><b>Simpan tampilan web.</b> Web langsung memakai setelan baru.</div></li></ol><figure class="shot lebar"><button type="button" class="zoom" data-src="panduan-img/web-11-admin-keamanan.webp" aria-label="Perbesar gambar 17"><img src="panduan-img/web-11-admin-keamanan.webp" alt="Gambar 17. Tab Keamanan" loading="lazy"></button><figcaption>Gambar 17. Tab Keamanan</figcaption></figure><ol class="leg"><li><span class="n">1</span><div><b>PIN baru.</b> Ketik dua kali. Setelah diganti, semua sesi admin lain ikut keluar.</div></li><li><span class="n">2</span><div><b>Ganti PIN.</b> Bagikan PIN hanya ke pengurus yang ikut mengelola.</div></li><li><span class="n">3</span><div><b>Tulis ulang semua ke Google Doc.</b> Menulis ulang evaluasi dan dokumentasi yang tersimpan dengan format terbaru. Isi tidak berubah; butuh 1–3 menit.</div></li><li><span class="n">4</span><div><b>Pilih lembaga.</b> Lembaga yang sandinya akan diganti.</div></li><li><span class="n">5</span><div><b>Ganti sandi.</b> Pengurus lembaga itu harus masuk lagi dengan sandi baru.</div></li></ol></section><section id="penting"><h2><span>9</span>Hal penting</h2><ul>
+<li>Jangan mengedit tabel proker, Lampiran 1, 2, dan 3 langsung di Google Doc. Bagian itu ditulis ulang setiap Selesai ditekan, jadi editan langsung akan tertimpa. Semua perubahan lewat form.</li>
+<li>Sandi lembaga hanya membuka proker dan lampiran lembaga itu. Jangan bagikan sandi lembaga lain atau PIN admin ke grup umum.</li>
+<li>Kalau dua orang menekan Selesai bersamaan, keduanya diproses bergiliran dan tidak saling menimpa.</li>
+<li>Foto dokumentasi dan nota yang tampil di web bisa dilihat siapa pun yang memiliki link web.</li>
+<li>Kalau muncul pesan gagal, tekan tombolnya sekali lagi. Bila masih gagal, catat pesannya dan laporkan ke pengelola.</li></ul></section></main></div>
+<div class="lb" id="lb" hidden><img alt=""></div>
+<button type="button" class="atas" onclick="scrollTo({top:0})" aria-label="Kembali ke atas">↑</button>
+<script>
+const lb=document.getElementById("lb");
+document.addEventListener("click",e=>{const z=e.target.closest(".zoom");if(z){lb.querySelector("img").src=z.dataset.src;lb.hidden=false;return}if(e.target.closest("#lb"))lb.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true});
+const tl=[...document.querySelectorAll("nav.toc a")];
+const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)tl.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("main section").forEach(s=>ob.observe(s));
+</script>
 </body></html>
